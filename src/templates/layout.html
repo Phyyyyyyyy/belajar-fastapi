@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>
+        {% if title %}
+            FastAPI Blog - {{ title }}
+        {% else %}
+            FastAPI Blog
+        {% endif %}
+    </title>
+
+    <meta name="theme-color" content="#527c9f">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+    rel="stylesheet"
+    href="{{ url_for('static', path='main.css') }}"
+    >
+
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- NAVBAR -->
+
+    <header class="site-header">
+
+        <nav class="navbar navbar-expand-lg fixed-top">
+
+            <div class="container">
+
+                <a class="navbar-brand" href="{{ url_for('home') }}">
+                    <span class="brand-icon">✦</span>
+                    FastAPI<span class="brand-highlight">Blog</span>
+                </a>
+
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarToggle"
+                >
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarToggle">
+
+                    <div class="navbar-nav me-auto ms-lg-5">
+
+                        <a class="nav-link active" href="{{ url_for('home') }}">
+                            Home
+                        </a>
+
+                        <a class="nav-link" href="#">
+                            About
+                        </a>
+
+                        <a class="nav-link" href="#">
+                            Explore
+                        </a>
+
+                    </div>
+
+                    <div class="navbar-nav align-items-lg-center gap-2">
+
+                        <a href="#" class="btn btn-login">
+                            Login
+                        </a>
+
+                        <a href="#" class="btn btn-register">
+                            Get Started
+                        </a>
+
+                        <div class="nav-item dropdown theme-dropdown">
+
+                            <button
+                                class="theme-button dropdown-toggle"
+                                data-bs-toggle="dropdown"
+                                type="button"
+                            >
+                                <span>◐</span>
+                                <span id="bd-theme-text">Auto</span>
+                            </button>
+
+                            <ul class="dropdown-menu dropdown-menu-end">
+
+                                <li>
+                                    <button class="dropdown-item" data-bs-theme-value="light">
+                                        ☀ Light
+                                    </button>
+                                </li>
+
+                                <li>
+                                    <button class="dropdown-item" data-bs-theme-value="dark">
+                                        ☾ Dark
+                                    </button>
+                                </li>
+
+                                <li>
+                                    <button class="dropdown-item" data-bs-theme-value="auto">
+                                        ◐ Auto
+                                    </button>
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="container main-container flex-grow-1">
+
+        <div class="row g-4">
+
+            <div class="col-lg-8">
+
+                {% block content %}{% endblock content %}
+
+            </div>
+
+
+            <!-- SIDEBAR -->
+
+            <aside class="col-lg-4">
+
+                <div class="sidebar">
+
+                    <div class="sidebar-card">
+
+                        <span class="section-label">ABOUT US</span>
+
+                        <h3>Welcome to our blog.</h3>
+
+                        <p>
+                            A place to share ideas, discover stories,
+                            and connect with people.
+                        </p>
+
+                        <a href="#" class="sidebar-link">
+                            Learn more →
+                        </a>
+
+                    </div>
+
+
+                    <div class="sidebar-card">
+
+                        <span class="section-label">QUICK LINKS</span>
+
+                        <h4>Explore</h4>
+
+                        <ul class="sidebar-list">
+
+                            <li>
+                                <a href="#">
+                                    <span>✦</span>
+                                    Latest Posts
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#">
+                                    <span>◈</span>
+                                    Announcements
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#">
+                                    <span>▦</span>
+                                    Calendar
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#">
+                                    <span>◎</span>
+                                    Community
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+
+                    <div class="sidebar-note">
+
+                        <span>✧</span>
+
+                        <p>
+                            Every story has something worth sharing.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="footer-content">
+
+                <a class="footer-brand" href="{{ url_for('home') }}">
+                    FastAPI<span>Blog</span>
+                </a>
+
+                <p>
+                    © <span id="year"></span> Sonett Wu.
+                    All rights reserved.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- SCRIPTS -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <script>
+
+        document.getElementById('year').textContent =
+            new Date().getFullYear();
+
+
+        // THEME SYSTEM
+
+        const setTheme = (theme) => {
+
+            const resolved = theme === 'auto'
+                ? (
+                    window.matchMedia('(prefers-color-scheme: dark)').matches
+                    ? 'dark'
+                    : 'light'
+                )
+                : theme;
+
+            document.documentElement.setAttribute(
+                'data-bs-theme',
+                resolved
+            );
+
+            localStorage.setItem('theme', theme);
+
+            const labels = {
+                light: 'Light',
+                dark: 'Dark',
+                auto: 'Auto'
+            };
+
+            document.getElementById('bd-theme-text').textContent =
+                labels[theme];
+
+        };
+
+
+        document.querySelectorAll('[data-bs-theme-value]').forEach((btn) => {
+
+            btn.addEventListener('click', () => {
+                setTheme(btn.dataset.bsThemeValue);
+            });
+
+        });
+
+
+        setTheme(localStorage.getItem('theme') || 'auto');
+
+
+        // AUTO THEME UPDATE
+
+        window.matchMedia('(prefers-color-scheme: dark)')
+            .addEventListener('change', () => {
+
+                if (localStorage.getItem('theme') === 'auto') {
+                    setTheme('auto');
+                }
+
+            });
+
+    </script>
+
+</body>
+</html>

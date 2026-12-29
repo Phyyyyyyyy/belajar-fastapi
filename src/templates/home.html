@@ -1,0 +1,81 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <span class="section-label">YOUR DAILY STORIES</span>
+        <h1>Latest Posts</h1>
+        <p>Discover stories, thoughts, and ideas from our community.</p>
+    </div>
+</div>
+
+<div class="posts-container">
+
+    {% for post in posts %}
+
+    <article class="post-card">
+
+        <div class="post-header">
+
+            <img
+                class="article-img"
+                src="{{ url_for('static', path='profile_pics/default.jpg') }}"
+                alt="{{ post.author }}"
+            >
+
+            <div class="author-info">
+                <a href="#" class="author-name">
+                    {{ post.author }}
+                </a>
+
+                <small class="post-date">
+                    {{ post.date_posted }}
+                </small>
+            </div>
+
+            <button class="post-menu" type="button">
+                ⋯
+            </button>
+
+        </div>
+
+        <div class="post-body">
+
+            <h2 class="post-title">
+                <a href="#">
+                    {{ post.title }}
+                </a>
+            </h2>
+
+            <p class="post-content">
+                {{ post.content }}
+            </p>
+
+        </div>
+
+        <div class="post-footer">
+            <span class="post-category">
+                ✦ Community Post
+            </span>
+
+            <a href="#" class="read-more">
+                Read more →
+            </a>
+        </div>
+
+    </article>
+
+    {% else %}
+
+    <div class="empty-posts">
+        <div class="empty-icon">✦</div>
+        <h3>No posts yet</h3>
+        <p>There are no stories to display right now.</p>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock content %}
