@@ -12,6 +12,7 @@ fastapi_blog/
 │   ├── fastapi_blog/
 │   │   └── main.py
 │   ├── static/
+|   |   ├──profile_pics/
 │   │   └── main.css
 │   └── templates/
 │       ├── home.html
